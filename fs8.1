@@ -1,0 +1,89 @@
+import React, { useState } from "react";
+
+function LoginForm() {
+  // State for username, password, and validation message
+  const [username, setUsername] = useState("");
+  const [password, setPassword] = useState("");
+  const [message, setMessage] = useState("");
+
+  // Handle form submission
+  const handleSubmit = (e) => {
+    e.preventDefault();
+
+    // Simple validation
+    if (!username || !password) {
+      setMessage("⚠️ Please fill in both fields!");
+    } else {
+      console.log("Username:", username);
+      console.log("Password:", password);
+      setMessage("✅ Login Successful!");
+    }
+  };
+
+  return (
+    <div style={styles.container}>
+      <h2>Login Form</h2>
+      <form onSubmit={handleSubmit} style={styles.form}>
+        <input
+          type="text"
+          placeholder="Enter Username"
+          value={username}
+          onChange={(e) => setUsername(e.target.value)}
+          style={styles.input}
+        />
+
+        <input
+          type="password"
+          placeholder="Enter Password"
+          value={password}
+          onChange={(e) => setPassword(e.target.value)}
+          style={styles.input}
+        />
+
+        <button type="submit" style={styles.button}>
+          Login
+        </button>
+
+        {message && <p style={styles.message}>{message}</p>}
+      </form>
+    </div>
+  );
+}
+
+// Simple inline styles
+const styles = {
+  container: {
+    textAlign: "center",
+    marginTop: "50px",
+    fontFamily: "Arial, sans-serif",
+  },
+  form: {
+    display: "inline-block",
+    padding: "20px",
+    border: "1px solid #ccc",
+    borderRadius: "10px",
+    backgroundColor: "#f9f9f9",
+  },
+  input: {
+    display: "block",
+    margin: "10px auto",
+    padding: "10px",
+    width: "250px",
+    border: "1px solid #ccc",
+    borderRadius: "5px",
+  },
+  button: {
+    padding: "10px 20px",
+    backgroundColor: "#007bff",
+    color: "white",
+    border: "none",
+    borderRadius: "5px",
+    cursor: "pointer",
+  },
+  message: {
+    marginTop: "15px",
+    fontWeight: "bold",
+  },
+};
+
+export default LoginForm;
